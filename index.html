@@ -1,120 +1,28 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>3D &amp; Визуализация — Заметки об архитектурной графике, моделировании и IT-профессиях</title>
 <meta name="description" content="Практический блог о 3D-визуализации, 3ds Max, Corona Renderer, Blender, оптимизации сцен, сборке ПК и развитии в архитектурном CGI.">
 <link rel="canonical" href="https://kursy-3dmax.uz/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="3D &amp; Визуализация — Заметки об архитектурной графике и моделировании">
-<meta property="og:description" content="Обзоры 3ds Max и Blender, настройки Corona Renderer, железо для рендера, WebGL-симуляторы и карьера 3D-художника.">
-<meta property="og:url" content="https://kursy-3dmax.uz/">
-<meta property="og:site_name" content="3D &amp; Визуализация">
-<meta property="og:locale" content="ru_RU">
-<style>
-  :root{--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--border:#334155;}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 'Segoe UI',system-ui,sans-serif;}
-  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-  header{background:#0b1120;border-bottom:1px solid var(--border);padding:22px 20px}
-  .wrap{max-width:980px;margin:0 auto}
-  .brand{font-size:23px;font-weight:800;color:#fff}
-  .tag{font-size:13.5px;color:var(--muted);margin-top:4px}
-  nav{margin-top:12px;display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px}
-  main{padding:34px 20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
-  .cat{display:inline-block;background:rgba(56,189,248,.14);color:var(--accent);padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600}
-  h1{font-size:30px;line-height:1.25;margin:0 0 12px}
-  h2{font-size:18.5px;line-height:1.35;margin:10px 0}
-  .desc{font-size:14px;color:var(--muted);margin:0 0 12px}
-  .date{font-size:12px;color:#64748b}
-  footer{border-top:1px solid var(--border);padding:22px 20px;font-size:13px;color:var(--muted);margin-top:40px;background:#0b1120}
-  .ft-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
-  .ft-links{display:flex;flex-wrap:wrap;gap:14px}
-</style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "3D & Визуализация",
-  "url": "https://kursy-3dmax.uz/",
-  "email": "studio@kursy-3dmax.uz",
-  "description": "Независимый технический блог об архитектурной 3D-визуализации, 3ds Max, Corona Renderer, Blender и WebGL."
-}
-</script>
+<link rel="stylesheet" href="/static/main.css">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="brand"><a href="/" style="color:inherit">3D &amp; Визуализация</a></div>
-    <div class="tag">Заметки об архитектурной графике, моделировании и IT-профессиях</div>
-    <nav aria-label="Основное меню">
-      <a href="/">Все статьи</a>
-      <a href="/about/">О проекте</a>
-      <a href="/contacts/">Контакты</a>
-      <a href="/privacy/">Политика конфиденциальности</a>
-      <a href="/terms/">Условия использования</a>
-    </nav>
+<header class="kur_hdr">
+  <div class="kur_shell kur_hdrin">
+    <a class="kur_logo" href="/">3D &amp; Визуализация</a>
+    <nav class="kur_nav"><a href="/">Главная</a><a href="/about/">О проекте</a><a href="/contacts/">Контакты</a></nav>
   </div>
 </header>
-<main><div class="wrap">
-  <h1>3D &amp; Визуализация</h1>
-  <p class="desc" style="margin-bottom:24px;max-width:740px">Технические разборы по 3ds Max, Corona Renderer, Blender, интерактивному WebGL, подбору комплектующих для рендера и старту карьеры в архитектурной графике.</p>
-  <div class="grid">
-    <div class="card">
-      <div><div class="cat">Интерактивное 3D</div>
-      <h2><a href="/3d-simulyatory-v-obuchenii-vozhdeniyu-2027/">Браузерные 3D-симуляторы в обучении вождению: как WebGL помогает освоить автодром</a></h2>
-      <p class="desc">Архитектура сцен на Three.js и WebGL: физика колёс, LOD-геометрия, точные габариты площадки и польза до выезда с инструктором.</p></div>
-      <div class="date">2026-12-27 · Рустам Хамидов</div>
-    </div>
-    <div class="card">
-      <div><div class="cat">Продуктивность</div>
-      <h2><a href="/poleznye-onlajn-navyki-dlya-frilansera/">Цифровые навыки и самоорганизация: как фрилансеру выстроить рабочий график</a></h2>
-      <p class="desc">Тайм-менеджмент 3D-художника, регламент правок в ТЗ, оценка сроков рендера и защита от срывов дедлайнов.</p></div>
-      <div class="date">2026-12-06 · Тимур Назаров</div>
-    </div>
-    <div class="card">
-      <div><div class="cat">Карьера</div>
-      <h2><a href="/portfolio-3d-vizualizatora-pervye-zakazy/">Как собрать первое портфолио 3D-визуализатора и выйти на стабильные заказы</a></h2>
-      <p class="desc">Сколько ракурсов и проектов нужно на старте, разбор типовых ошибок подачи и прямые каналы поиска дизайн-студий.</p></div>
-      <div class="date">2026-11-04 · Рустам Хамидов</div>
-    </div>
-    <div class="card">
-      <div><div class="cat">Оптимизация</div>
-      <h2><a href="/optimizaciya-tyazhelyh-scen-3ds-max/">Как ускорить тяжёлую сцену в 3ds Max: прокси, инстансы и чистка мусора</a></h2>
-      <p class="desc">Рабочие методы снижения веса файла: Corona Proxy, Instance вместо Copy, текстурный менеджмент и очистка слоёв.</p></div>
-      <div class="date">2026-08-19 · Артур Шарипов</div>
-    </div>
-    <div class="card">
-      <div><div class="cat">Рендер</div>
-      <h2><a href="/corona-renderer-nastrojka-sveta/">Базовая настройка света в Corona Renderer: как получить чистый рендер без шума</a></h2>
-      <p class="desc">Схема постановки дневного и вечернего освещения в интерьере, работа с LightMix, Tone Mapping и лимитами альбедо.</p></div>
-      <div class="date">2026-05-25 · Рустам Хамидов</div>
-    </div>
-    <div class="card">
-      <div><div class="cat">Железо</div>
-      <h2><a href="/pk-dlya-3d-rendera-sborka-2026/">Какой компьютер нужен для 3D-моделирования и рендера: разумная сборка без переплаты</a></h2>
-      <p class="desc">Баланс многоядерного CPU, 64 ГБ ОЗУ, быстрого NVMe SSD и видеокарты для комфортной работы в 3ds Max, Corona и Blender.</p></div>
-      <div class="date">2026-02-18 · Артур Шарипов</div>
-    </div>
-    <div class="card">
-      <div><div class="cat">Инструменты</div>
-      <h2><a href="/3ds-max-ili-blender-dlya-arkhitektury/">3ds Max или Blender для архитектурной визуализации: что выбрать в 2026 году</a></h2>
-      <p class="desc">Сравнение двух главных 3D-пакетов по рынку коммерческих заказов, библиотекам ассетов, рендер-движкам и кривой обучения.</p></div>
-      <div class="date">2025-10-12 · Тимур Назаров</div>
-    </div>
+<div class="kur_shell">
+<section class="kur_banner"><h1>3D &amp; Визуализация</h1><p>Практический блог о 3D-визуализации, 3ds Max, Corona Renderer, Blender, оптимизации сцен, сборке ПК и развитии в архитектурном CGI.</p><img class="kur_bpic" src="/static/pics/kursy-3dmax-1.webp" alt="3D &amp; Визуализация" width="920" height="482"></section><main class="kur_body"><section class="kur_items"><article class="kur_entry"><a href="/3d-simulyatory-v-obuchenii-vozhdeniyu-2027/"><img class="kur_thumb" src="/static/pics/kursy-3dmax-2.webp" alt="Браузерные 3D-симуляторы в обучении вождению: как WebGL помогает освои" loading="lazy"></a><h2><a href="/3d-simulyatory-v-obuchenii-vozhdeniyu-2027/">Браузерные 3D-симуляторы в обучении вождению: как WebGL помогает освоить автодром</a></h2><div class="kur_info">Дилноза Саидова · 05/12/2026</div><p>2026-12-27 · Интерактивное 3D · Автор: Рустам Хамидов Трёхмерная графика давно вышла за рамки статичных архитектурных рендеров и рекламных роликов. Один из самых пра…</p><a class="kur_more" href="/3d-simulyatory-v-obuchenii-vozhdeniyu-2027/">Открыть материал →</a></article><article class="kur_entry"><a href="/3ds-max-ili-blender-dlya-arkhitektury/"><img class="kur_thumb" src="/static/pics/kursy-3dmax-3.webp" alt="3ds Max или Blender для архитектурной визуализации: что выбрать в 2026" loading="lazy"></a><h2><a href="/3ds-max-ili-blender-dlya-arkhitektury/">3ds Max или Blender для архитектурной визуализации: что выбрать в 2026 году</a></h2><div class="kur_info">Санжар Холматов · 26/11/2026</div><p>Инструменты · 2025-10-12 · Автор: Тимур Назаров Спор между сторонниками Autodesk 3ds Max и открытого Blender не утихает уже несколько лет. Новички боятся потратить м…</p><a class="kur_more" href="/3ds-max-ili-blender-dlya-arkhitektury/">Открыть материал →</a></article><article class="kur_entry"><a href="/corona-renderer-nastrojka-sveta/"><img class="kur_thumb" src="/static/pics/kursy-3dmax-1.webp" alt="Базовая настройка света в Corona Renderer: как получить чистый рендер " loading="lazy"></a><h2><a href="/corona-renderer-nastrojka-sveta/">Базовая настройка света в Corona Renderer: как получить чистый рендер без шума</a></h2><div class="kur_info">Елена Морозова · 21/11/2026</div><p>Рендер · 2026-05-25 · Автор: Рустам Хамидов Фотореализм в архитектурной визуализации на 70% зависит от логики освещения и только на 30% от детализации мебели. Новичк…</p><a class="kur_more" href="/corona-renderer-nastrojka-sveta/">Открыть материал →</a></article><article class="kur_entry"><h2><a href="/optimizaciya-tyazhelyh-scen-3ds-max/">Как ускорить тяжёлую сцену в 3ds Max: прокси, инстансы и чистка мусора</a></h2><div class="kur_info">Дилноза Саидова · 08/11/2026</div><p>Оптимизация · 2026-08-19 · Автор: Артур Шарипов Когда файл интерьера в Autodesk 3ds Max вырастает до 2–3 гигабайт, работа превращается в испытание: вьюпорт подтормаж…</p><a class="kur_more" href="/optimizaciya-tyazhelyh-scen-3ds-max/">Открыть материал →</a></article><article class="kur_entry"><h2><a href="/pk-dlya-3d-rendera-sborka-2026/">Какой компьютер нужен для 3D-моделирования и рендера: разумная сборка без переплаты</a></h2><div class="kur_info">Санжар Холматов · 26/10/2026</div><p>Железо · 2026-02-18 · Автор: Артур Шарипов Начинающие визуализаторы регулярно совершают одну и ту же ошибку при покупке рабочего компьютера: идут в магазин с игровым…</p><a class="kur_more" href="/pk-dlya-3d-rendera-sborka-2026/">Открыть материал →</a></article><article class="kur_entry"><h2><a href="/poleznye-onlajn-navyki-dlya-frilansera/">Цифровые навыки и самоорганизация: как фрилансеру выстроить рабочий график</a></h2><div class="kur_info">Елена Морозова · 21/10/2026</div><p>Продуктивность · 2026-12-06 · Автор: Тимур Назаров Работа на себя в 3D-визуализации, веб-графике и смежных цифровых специальностях даёт свободу выбирать проекты и вр…</p><a class="kur_more" href="/poleznye-onlajn-navyki-dlya-frilansera/">Открыть материал →</a></article><article class="kur_entry"><h2><a href="/portfolio-3d-vizualizatora-pervye-zakazy/">Как собрать первое портфолио 3D-визуализатора и выйти на стабильные заказы</a></h2><div class="kur_info">Дилноза Саидова · 18/10/2026</div><p>Карьера · 2026-11-04 · Автор: Рустам Хамидов Главная ошибка начинающего 3D-визуализатора — бесконечно откладывать поиск работы, пока в папке не накопится «двадцать и…</p><a class="kur_more" href="/portfolio-3d-vizualizatora-pervye-zakazy/">Открыть материал →</a></article><article class="kur_entry"><h2><a href="/voprosy-i-otvety.html">Частые вопросы (FAQ)</a></h2><div class="kur_info">Санжар Холматов · 03/10/2026</div><p>В этом разделе собраны ответы на вопросы, которые чаще всего задают читатели 3D &amp; Визуализация . Мы обновляем подборку по мере изменения практики и нормативных т…</p><a class="kur_more" href="/voprosy-i-otvety.html">Открыть материал →</a></article><article class="kur_entry"><h2><a href="/slovar-terminov.html">Словарь основных терминов</a></h2><div class="kur_info">Елена Морозова · 16/09/2026</div><p>Чтобы материалы 3D &amp; Визуализация читались легко даже без специальной подготовки, мы собрали базовые понятия и рабочие термины в единый справочник. Термин Просто…</p><a class="kur_more" href="/slovar-terminov.html">Открыть материал →</a></article><article class="kur_entry"><h2><a href="/pamyatki-i-chek-listy.html">Рабочие памятки и чек-листы</a></h2><div class="kur_info">Дилноза Саидова · 21/10/2026</div><p>Редакция 3D &amp; Визуализация подготовила краткую сводку проверочных списков, которые удобно держать под рукой при планировании и контроле качества в Узбекистане. Б…</p><a class="kur_more" href="/pamyatki-i-chek-listy.html">Открыть материал →</a></article></section></main>
+</div>
+<footer class="kur_bottom">
+  <div class="kur_shell kur_botin">
+    <div>© 2025–2026 3D &amp; Визуализация</div>
+    <div class="kur_botnav"><a href="/">Главная</a><a href="/about/">О проекте</a><a href="/contacts/">Контакты</a><a href="/privacy/">Политика</a></div>
   </div>
-</div></main>
-<footer><div class="wrap ft-flex">
-  <span>© 2025–2026 3D &amp; Визуализация · Связь: studio@kursy-3dmax.uz</span>
-  <div class="ft-links">
-    <a href="/about/">О проекте</a>
-    <a href="/contacts/">Контакты</a>
-    <a href="/privacy/">Политика конфиденциальности</a>
-    <a href="/terms/">Условия использования</a>
-  </div>
-</div></footer>
+</footer>
 </body>
 </html>

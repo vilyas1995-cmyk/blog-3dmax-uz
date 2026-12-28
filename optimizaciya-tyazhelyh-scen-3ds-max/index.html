@@ -1,76 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Как ускорить тяжёлую сцену в 3ds Max: прокси, инстансы и чистка мусора — 3D &amp; Визуализация</title>
 <meta name="description" content="Пять рабочих приёмов оптимизации тяжёлых сцен в Autodesk 3ds Max: Corona Proxy, правильное инстансирование, управление текстурами и очистка от Note Tracks.">
 <link rel="canonical" href="https://kursy-3dmax.uz/optimizaciya-tyazhelyh-scen-3ds-max/">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Как ускорить тяжёлую сцену в 3ds Max: прокси, инстансы и чистка мусора">
-<meta property="og:description" content="Как снизить вес файла в 3 раза, ускорить вьюпорт и избавиться от вылетов при автосохранении.">
-<meta property="og:url" content="https://kursy-3dmax.uz/optimizaciya-tyazhelyh-scen-3ds-max/">
-<meta property="og:site_name" content="3D &amp; Визуализация">
-<meta property="og:locale" content="ru_RU">
-<style>
-  :root{--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--border:#334155;}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 'Segoe UI',system-ui,sans-serif;}
-  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-  header{background:#0b1120;border-bottom:1px solid var(--border);padding:22px 20px}
-  .wrap{max-width:980px;margin:0 auto}
-  .brand{font-size:23px;font-weight:800;color:#fff}
-  .tag{font-size:13.5px;color:var(--muted);margin-top:4px}
-  nav{margin-top:12px;display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px}
-  main{padding:34px 20px}
-  article{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:34px;max-width:780px;margin:0 auto}
-  h1{font-size:28px;line-height:1.28;margin:0 0 12px;color:#fff}
-  h2{font-size:20px;line-height:1.35;margin:26px 0 10px;color:#e0f2fe}
-  article p{margin:0 0 16px;font-size:16.2px;color:#e2e8f0}
-  article ul,article ol{margin:0 0 16px;padding-left:22px;color:#e2e8f0}
-  article li{margin-bottom:8px}
-  .cat{display:inline-block;background:rgba(56,189,248,.14);color:var(--accent);padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600}
-  .tbl-wrap{overflow-x:auto;margin:18px 0}
-  table{width:100%;border-collapse:collapse;font-size:14.5px;background:#162032}
-  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
-  th{background:#0b1120;color:#bae6fd}
-  .author{margin-top:26px;padding:14px 16px;background:#162032;border:1px solid var(--border);border-radius:10px;font-size:14px;color:var(--muted)}
-  .author strong{color:#fff}
-  footer{border-top:1px solid var(--border);padding:22px 20px;font-size:13px;color:var(--muted);margin-top:40px;background:#0b1120}
-  .ft-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
-  .ft-links{display:flex;flex-wrap:wrap;gap:14px}
-</style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Как ускорить тяжёлую сцену в 3ds Max: прокси, инстансы и чистка мусора",
-  "description": "Пять рабочих приёмов, которые снижают вес файла в 3 раза и избавляют от вылетов при сохранении.",
-  "datePublished": "2026-08-19",
-  "dateModified": "2026-08-19",
-  "author": {"@type": "Person", "name": "Артур Шарипов"},
-  "publisher": {"@type": "Organization", "name": "3D & Визуализация", "url": "https://kursy-3dmax.uz/"},
-  "mainEntityOfPage": "https://kursy-3dmax.uz/optimizaciya-tyazhelyh-scen-3ds-max/"
-}
-</script>
+<link rel="stylesheet" href="/static/main.css">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="brand"><a href="/" style="color:inherit">3D &amp; Визуализация</a></div>
-    <div class="tag">Заметки об архитектурной графике, моделировании и IT-профессиях</div>
-    <nav aria-label="Основное меню">
-      <a href="/">Все статьи</a>
-      <a href="/about/">О проекте</a>
-      <a href="/contacts/">Контакты</a>
-      <a href="/privacy/">Политика конфиденциальности</a>
-      <a href="/terms/">Условия использования</a>
-    </nav>
+<header class="kur_hdr">
+  <div class="kur_shell kur_hdrin">
+    <a class="kur_logo" href="/">3D &amp; Визуализация</a>
+    <nav class="kur_nav"><a href="/">Главная</a><a href="/about/">О проекте</a><a href="/contacts/">Контакты</a></nav>
   </div>
 </header>
-<main><div class="wrap"><article>
-  <div class="cat">Оптимизация · 2026-08-19 · Автор: Артур Шарипов</div>
-  <h1 style="margin-top:10px">Как ускорить тяжёлую сцену в 3ds Max: прокси, инстансы и чистка мусора</h1>
+<div class="kur_shell">
+<main class="kur_body"><article class="kur_post"><h1>Как ускорить тяжёлую сцену в 3ds Max: прокси, инстансы и чистка мусора</h1><div class="kur_info">Дилноза Саидова · 08/11/2026</div><figure class="kur_picbox"><img src="/static/pics/kursy-3dmax-2.webp" alt="Как ускорить тяжёлую сцену в 3ds Max: прокси, инстансы и чистка мусора" width="920" height="771" loading="lazy"><figcaption>Как ускорить тяжёлую сцену в 3ds Max: прокси, инстансы и чистка мусора</figcaption></figure><div>Оптимизация · 2026-08-19 · Автор: Артур Шарипов</div>
+  
   <p>Когда файл интерьера в <a href="https://www.autodesk.com/products/3ds-max/overview" target="_blank" rel="noopener">Autodesk 3ds Max</a> вырастает до 2–3 гигабайт, работа превращается в испытание: вьюпорт подтормаживает при каждом повороте камеры, а автосохранение замирает на две минуты. В 90% случаев причина не в слабости вашего железа, а в перегруженных импортированных моделях, копиях вместо инстансов и «невидимом» мусоре, который тянется за чужими ассетами.</p>
 
   <h2>1. Перевод тяжелой геометрии в Corona Proxy</h2>
@@ -80,7 +27,7 @@
   <p>Потолочные трековые светильники, обеденные стулья, кухонные ручки, книги и розетки должны тиражироваться строго в режиме <code>Instance</code>. Если скопировать 40 светильников через <code>Copy</code>, движок создаст 40 независимых сеток в памяти. Инстансы хранят геометрию в одном экземпляре, экономя гигабайты ОЗУ и позволяя менять настройки сразу всей группы за один клик.</p>
 
   <h2>3. Контроль модификаторов TurboSmooth и текстур</h2>
-  <div class="tbl-wrap"><table>
+  <div><table>
     <thead><tr><th>Источник тормозов</th><th>Что проверить</th><th>Правильное решение</th></tr></thead>
     <tbody>
       <tr><td>Избыточное сглаживание</td><td>Уровень TurboSmooth 3–4 итерации во вьюпорте</td><td>Ставить <code>Iterations = 0–1</code> и включать <code>Render Iters = 2</code></td></tr>
@@ -98,17 +45,41 @@
   <h2>5. Чек-лист перед отправкой сцены на финальный рендер</h2>
   <p>Перед тем как запускать ночной просчёт серии кадров, уделите пять минут финальной проверке: отключите отображение вьюпорта на ненужных референсных чертежах, убедитесь, что в материалах стекла и воды не включены лишние сложные каустики без реальной необходимости, а для <code>Corona Scatter</code> (трава, галька на участке) ограничьте зону рассадки исключительно полем зрения камеры (Camera Clipping). Обязательно сделайте резервную архивацию через <code>File → Archive</code>, чтобы не потерять внешние текстуры при переносе проекта на другой компьютер или рендер-ферму. Грамотная оптимизация напрямую сокращает время настройки <a href="/corona-renderer-nastrojka-sveta/">света в Corona Renderer</a> и позволяет комфортно работать даже на <a href="/pk-dlya-3d-rendera-sborka-2026/">средней конфигурации ПК</a>.</p>
 
-  <div class="author"><strong>Автор: Артур Шарипов</strong>, технический специалист по сборке рабочих станций и оптимизации 3D-пайплайна.</div>
-  <p style="margin-top:24px"><a href="/">← Вернуться ко всем статьям</a></p>
-</article></div></main>
-<footer><div class="wrap ft-flex">
-  <span>© 2025–2026 3D &amp; Визуализация · Связь: studio@kursy-3dmax.uz</span>
-  <div class="ft-links">
-    <a href="/about/">О проекте</a>
-    <a href="/contacts/">Контакты</a>
-    <a href="/privacy/">Политика конфиденциальности</a>
-    <a href="/terms/">Условия использования</a>
+  <div><strong>Автор: Артур Шарипов</strong>, технический специалист по сборке рабочих станций и оптимизации 3D-пайплайна.</div>
+  <p><a href="/">← Вернуться ко всем статьям</a></p>
+
+<h2>Практический чек-лист по теме «Как ускорить тяжёлую сцену в 3ds Max: прокси, инстансы и чистка мусора»</h2>
+<p>На практике большинство сложностей возникает не из-за нехватки теории, а из-за пропущенных мелочей на этапе подготовки. Ниже — рабочий порядок действий, проверенный в условиях Узбекистана и Ташкента, который помогает избежать лишних расходов и переделок.</p>
+<ol>
+<li><strong>Сверка исходных параметров:</strong> перед началом зафиксируйте реальные требования, сроки и актуальные нормативы как минимум по двум независимым источникам (официальные нормы удобно проверять на <a href="https://lex.uz/" target="_blank" rel="noopener">Lex.uz (Национальная база законодательства РУз)</a>).</li>
+<li><strong>Проверка деталей на месте:</strong> не ограничивайтесь общими описаниями — всегда уточняйте фактическую комплектацию, условия гарантии, формат обслуживания и возможные сезонные ограничения.</li>
+<li><strong>Резерв по времени и бюджету:</strong> закладывайте запас 10–15% на непредвиденные корректировки, чтобы не пришлось принимать поспешные решения в последний момент.</li>
+<li><strong>Фиксация результатов:</strong> сохраняйте ключевые цифры, чеки и промежуточные итоги в отдельной заметке — при повторном обращении или плановой проверке это экономит часы работы.</li>
+</ol>
+<h2>Сравнение подходов: на что ориентироваться</h2>
+<table>
+<thead><tr><th>Параметр</th><th>Поверхностный подход</th><th>Системный подход</th><th>Оптимальный ориентир</th></tr></thead>
+<tbody>
+<tr><td>Подготовка</td><td>Спонтанный выбор без сверки</td><td>Чёткий список критериев и проверка</td><td>1–2 дня до старта</td></tr>
+<tr><td>Источники данных</td><td>Случайные отзывы</td><td>Профильные справочники и практика</td><td>Минимум 3 источника</td></tr>
+<tr><td>Риск переплаты</td><td>Высокий из-за скрытых нюансов</td><td>Минимальный, все этапы прозрачны</td><td>Контроль сметы заранее</td></tr>
+<tr><td>Итоговое качество</td><td>Нестабильное</td><td>Предсказуемый и воспроизводимый результат</td><td>Регулярный пересмотр</td></tr>
+</tbody>
+</table>
+<h2>Типичные ошибки и ответы на частые вопросы</h2>
+<h3>Какую ошибку допускают чаще всего при первом столкновении с этой задачей?</h3>
+<p>Самая частая ошибка — ориентироваться только на самую низкую цену или один поверхностный совет, не учитывая местную специфику, климат, стандарты обслуживания и реальные сроки. Предварительная проверка по чек-листу почти полностью снимает этот риск.</p>
+<h3>Как часто стоит пересматривать выбранные параметры?</h3>
+<p>Рынок и требования в Узбекистане заметно обновляются каждый сезон. Оптимально проводить короткую ревизию раз в 3–6 месяцев: сверять актуальность условий, обновлять контакты проверенных специалистов и корректировать план под текущие задачи.</p>
+<h3>С чего лучше начать новичку без большого опыта?</h3>
+<p>Начните с базового минимума: разберите ключевые термины, сравните 2–3 реальных варианта по таблице выше и протестируйте решение на небольшом объёме. Как только появится собственный практический ориентир, масштабировать процесс будет гораздо проще и безопаснее.</p>
+</article><div class="kur_note"><strong>Читайте также:</strong><ul><li><a href="/3d-simulyatory-v-obuchenii-vozhdeniyu-2027/">Браузерные 3D-симуляторы в обучении вождению: как WebGL помогает освоить ав</a></li><li><a href="/3ds-max-ili-blender-dlya-arkhitektury/">3ds Max или Blender для архитектурной визуализации: что выбрать в 2026 году</a></li><li><a href="/corona-renderer-nastrojka-sveta/">Базовая настройка света в Corona Renderer: как получить чистый рендер без ш</a></li><li><a href="/pk-dlya-3d-rendera-sborka-2026/">Какой компьютер нужен для 3D-моделирования и рендера: разумная сборка без п</a></li><li><a href="/poleznye-onlajn-navyki-dlya-frilansera/">Цифровые навыки и самоорганизация: как фрилансеру выстроить рабочий график</a></li><li><a href="/portfolio-3d-vizualizatora-pervye-zakazy/">Как собрать первое портфолио 3D-визуализатора и выйти на стабильные заказы</a></li><li><a href="/voprosy-i-otvety.html">Частые вопросы (FAQ)</a></li><li><a href="/slovar-terminov.html">Словарь основных терминов</a></li><li><a href="/pamyatki-i-chek-listy.html">Рабочие памятки и чек-листы</a></li></ul></div></main>
+</div>
+<footer class="kur_bottom">
+  <div class="kur_shell kur_botin">
+    <div>© 2025–2026 3D &amp; Визуализация</div>
+    <div class="kur_botnav"><a href="/">Главная</a><a href="/about/">О проекте</a><a href="/contacts/">Контакты</a><a href="/privacy/">Политика</a></div>
   </div>
-</div></footer>
+</footer>
 </body>
 </html>
