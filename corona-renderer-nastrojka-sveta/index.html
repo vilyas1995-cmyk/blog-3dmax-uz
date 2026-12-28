@@ -3,46 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Базовая настройка света в Corona Renderer: как получить чистый рендер без шума — 3D &amp; Визуализация</title>
-<meta name="description" content="Пошаговая схема постановки дневного и вечернего освещения в интерьере, LightMix и работа с экспозицией.">
+<title>Базовая настройка света в Corona Renderer: чистый рендер без шума — 3D &amp; Визуализация</title>
+<meta name="description" content="Схема постановки дневного и вечернего освещения в Corona Renderer: Corona Sky + Sun, HDRI, LightMix, правильное альбедо материалов и настройка камеры.">
 <link rel="canonical" href="https://kursy-3dmax.uz/corona-renderer-nastrojka-sveta/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Базовая настройка света в Corona Renderer: как получить чистый рендер без шума">
+<meta property="og:description" content="Пошаговый алгоритм освещения интерьера, работа с LightMix и физически корректные ограничения альбедо.">
+<meta property="og:url" content="https://kursy-3dmax.uz/corona-renderer-nastrojka-sveta/">
+<meta property="og:site_name" content="3D &amp; Визуализация">
+<meta property="og:locale" content="ru_RU">
 <style>
-      :root{--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--border:#334155;}
-      *{box-sizing:border-box}
-      body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 'Segoe UI',system-ui,sans-serif;}
-      a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-      header{background:#0b1120;border-bottom:1px solid var(--border);padding:22px 20px}
-      .wrap{max-width:980px;margin:0 auto}
-      .brand{font-size:23px;font-weight:800;color:#fff}
-      .tag{font-size:13.5px;color:var(--muted);margin-top:4px}
-      nav{margin-top:12px;display:flex;gap:16px;font-size:13.5px}
-      main{padding:34px 20px}
-      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
-      .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px}
-      .cat{display:inline-block;background:rgba(56,189,248,.14);color:var(--accent);padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600}
-      h1{font-size:30px;line-height:1.25;margin:0 0 14px}
-      h2{font-size:18.5px;line-height:1.35;margin:10px 0}
-      .desc{font-size:14px;color:var(--muted);margin:0 0 12px}
-      .date{font-size:12px;color:#64748b}
-      article{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:34px;max-width:780px;margin:0 auto}
-      article p{margin:0 0 18px;font-size:16.5px;color:#e2e8f0}
-      footer{border-top:1px solid var(--border);padding:22px 20px;font-size:13px;color:var(--muted);margin-top:40px}
-    </style>
+  :root{--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--border:#334155;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 'Segoe UI',system-ui,sans-serif;}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  header{background:#0b1120;border-bottom:1px solid var(--border);padding:22px 20px}
+  .wrap{max-width:980px;margin:0 auto}
+  .brand{font-size:23px;font-weight:800;color:#fff}
+  .tag{font-size:13.5px;color:var(--muted);margin-top:4px}
+  nav{margin-top:12px;display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px}
+  main{padding:34px 20px}
+  article{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:34px;max-width:780px;margin:0 auto}
+  h1{font-size:28px;line-height:1.28;margin:0 0 12px;color:#fff}
+  h2{font-size:20px;line-height:1.35;margin:26px 0 10px;color:#e0f2fe}
+  article p{margin:0 0 16px;font-size:16.2px;color:#e2e8f0}
+  article ul,article ol{margin:0 0 16px;padding-left:22px;color:#e2e8f0}
+  article li{margin-bottom:8px}
+  .cat{display:inline-block;background:rgba(56,189,248,.14);color:var(--accent);padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600}
+  .note{background:#162032;border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;margin:18px 0;font-size:15px}
+  .author{margin-top:26px;padding:14px 16px;background:#162032;border:1px solid var(--border);border-radius:10px;font-size:14px;color:var(--muted)}
+  .author strong{color:#fff}
+  footer{border-top:1px solid var(--border);padding:22px 20px;font-size:13px;color:var(--muted);margin-top:40px;background:#0b1120}
+  .ft-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+  .ft-links{display:flex;flex-wrap:wrap;gap:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Базовая настройка света в Corona Renderer: как получить чистый рендер без шума",
+  "description": "Пошаговая схема постановки дневного и вечернего освещения в интерьере, LightMix и работа с экспозицией.",
+  "datePublished": "2026-05-25",
+  "dateModified": "2026-05-25",
+  "author": {"@type": "Person", "name": "Рустам Хамидов"},
+  "publisher": {"@type": "Organization", "name": "3D & Визуализация", "url": "https://kursy-3dmax.uz/"},
+  "mainEntityOfPage": "https://kursy-3dmax.uz/corona-renderer-nastrojka-sveta/"
+}
+</script>
 </head>
 <body>
 <header>
   <div class="wrap">
     <div class="brand"><a href="/" style="color:inherit">3D &amp; Визуализация</a></div>
     <div class="tag">Заметки об архитектурной графике, моделировании и IT-профессиях</div>
-    <nav><a href="/">Все статьи</a><a href="/about/">О проекте</a></nav>
+    <nav aria-label="Основное меню">
+      <a href="/">Все статьи</a>
+      <a href="/about/">О проекте</a>
+      <a href="/contacts/">Контакты</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/terms/">Условия использования</a>
+    </nav>
   </div>
 </header>
 <main><div class="wrap"><article>
-          <div class="cat">Рендер · 2026-11-22</div>
-          <h1 style="margin-top:8px">Базовая настройка света в Corona Renderer: как получить чистый рендер без шума</h1>
-          <p>Фотореализм в архитектурной визуализации на 70% зависит от света и только на 30% от сложности геометрии. Самый быстрый способ улучшить картинку — отказаться от десятка случайных источников света и опереться на физически корректное небо и солнце.</p><p>Используйте Corona Sky + Sun или проверенные HDRI-карты с мягкими тенями. Инструмент LightMix позволяет уже после рендера настроить яркость и температуру ламп, не пересчитывая сцену заново.</p><p>Не завышайте белизну потолков и стен: в реальном мире идеального белого RGB 255 не существует. Ограничение альбедо на уровне 180–210 мгновенно убирает «пластиковый» вид и ускоряет очистку шума.</p>
-          <p style="margin-top:26px"><a href="/">← Вернуться ко всем статьям</a></p>
-        </article></div></main>
-<footer><div class="wrap">© 2026 3D &amp; Визуализация · Независимый информационный блог · Связь: hello@kursy-3dmax.uz</div></footer>
+  <div class="cat">Рендер · 2026-05-25 · Автор: Рустам Хамидов</div>
+  <h1 style="margin-top:10px">Базовая настройка света в Corona Renderer: как получить чистый рендер без шума</h1>
+  <p>Фотореализм в архитектурной визуализации на 70% зависит от логики освещения и только на 30% от детализации мебели. Новички часто расставляют в комнате десятки вспомогательных источников света, пытаясь «подсветить» тёмные углы, после чего картинка становится плоской, а рендер шумит часами. В физически корректном движке <a href="https://www.chaos.com/corona" target="_blank" rel="noopener">Chaos Corona</a> свет должен работать так же, как в реальной архитектуре.</p>
+
+  <h2>Шаг 1. Постановка базового неба и проверка в сером материале</h2>
+  <p>Всегда начинайте настройку света с включённой опцией <code>Material Override</code> (нейтральный серый материал с альбедо около 140–160 RGB и исключёнными стёклами окон). Это убирает влияние цветов и позволяет объективно оценить светотеневой рисунок. Используйте связку <code>Corona Sky + Corona Sun</code> (или проверенную HDRI-карту в слоте окружения): задайте низкий угол солнца (20–35 градусов) для выразительных длинных теней и мягкого тёплого акцента на полу или стене.</p>
+
+  <h2>Шаг 2. Правило альбедо и отказ от «ядовитого» белого</h2>
+  <div class="note"><strong>Золотое правило Corona:</strong> в природе не существует поверхностей, отражающих 100% света. Белая краска на стенах и потолке должна иметь значение яркости (Value / RGB) не выше 190–210, а не 255. Завышенное альбедо заставляет лучи света бесконечно переотражаться по комнате — это убивает контраст, даёт «пластиковый» вид и увеличивает время очистки шума вдвое.</div>
+
+  <h2>Шаг 3. Искусственный свет и LightMix</h2>
+  <ol>
+    <li><strong>Разделяйте источники по логическим группам:</strong> в инструмент <code>Interactive LightMix</code> выносите отдельно окружение/небо, солнце, потолочные споты, скрытую LED-подсветку и декоративные бра или торшеры.</li>
+    <li><strong>Соблюдайте температуру (Kelvin):</strong> дневной свет из окна холоднее (5500–6500K), а интерьерные лампы — заметно теплее (2700–3500K). Именно этот температурный контраст придаёт кадру объём.</li>
+    <li><strong>Не ставьте фейковые плоскости в окна:</strong> современная Corona сама эффективно находит оконные проёмы. Фейковый свет сбивает естественное затухание теней у откосов.</li>
+  </ol>
+
+  <h2>Шаг 4. Тон-маппинг камеры и контроль шума</h2>
+  <h2>Шаг 5. Типичные ошибки новичков при работе со светом</h2>
+  <ul>
+    <li><strong>Слишком плоский свет без теневого рисунка:</strong> когда яркость потолочных ламп равна яркости солнечного света из окна, интерьер теряет глубину и выглядит как чертёж.</li>
+    <li><strong>Неправильная экспозиция камеры:</strong> вместо того чтобы крутить мощность каждой лампы по отдельности, сначала выставьте комфортную общую яркость кадра в настройках <code>Simple Exposure</code>.</li>
+    <li><strong>Игнорирование референсов:</strong> перед постановкой света всегда держите перед глазами 2–3 реальные фотографии интерьеров со схожей планировкой окон.</li>
+  </ul>
+  <p>В окне VFB (Virtual Frame Buffer) настройте базовую экспозицию, включите мягкий <code>Highlight Compress</code> (обычно от 2 до 4, чтобы не выгорали оконные проёмы) и лёгкий ACES OT / Filmic для естественного спада теней. Для финальной картинки целевой уровень <code>Noise level limit</code> в 3–4% в паре с качественным денойзером даёт чистый коммерческий результат без перегрузки процессора. Ускорить тестовые прогоны поможет также <a href="/optimizaciya-tyazhelyh-scen-3ds-max/">грамотная оптимизация тяжёлых сцен</a>, подобрать правильное железо — обзор <a href="/pk-dlya-3d-rendera-sborka-2026/">сборки ПК для 3D</a>, а готовые красивые ракурсы с дневным и вечерним светом станут основой вашего <a href="/portfolio-3d-vizualizatora-pervye-zakazy/">первого портфолио 3D-визуализатора</a>.</p>
+
+  <div class="author"><strong>Автор: Рустам Хамидов</strong>, 3D-артист и технический консультант.</div>
+  <p style="margin-top:24px"><a href="/">← Вернуться ко всем статьям</a></p>
+</article></div></main>
+<footer><div class="wrap ft-flex">
+  <span>© 2025–2026 3D &amp; Визуализация · Связь: studio@kursy-3dmax.uz</span>
+  <div class="ft-links">
+    <a href="/about/">О проекте</a>
+    <a href="/contacts/">Контакты</a>
+    <a href="/privacy/">Политика конфиденциальности</a>
+    <a href="/terms/">Условия использования</a>
+  </div>
+</div></footer>
 </body>
 </html>

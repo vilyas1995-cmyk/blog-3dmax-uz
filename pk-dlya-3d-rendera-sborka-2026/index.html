@@ -3,46 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Какой компьютер нужен для 3D-моделирования и рендера: разумная сборка без переплаты — 3D &amp; Визуализация</title>
-<meta name="description" content="Разбираем баланс процессора, оперативной памяти и видеокарты для комфортной работы в 3ds Max и Corona.">
+<title>Какой компьютер нужен для 3D-моделирования и рендера: разумная сборка — 3D &amp; Визуализация</title>
+<meta name="description" content="Оптимальная конфигурация ПК для 3ds Max, Corona Renderer и Blender: сколько ядер CPU нужно, почему важно 64 ГБ ОЗУ и какую видеокарту выбрать без переплаты.">
 <link rel="canonical" href="https://kursy-3dmax.uz/pk-dlya-3d-rendera-sborka-2026/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Какой компьютер нужен для 3D-моделирования и рендера: разумная сборка без переплаты">
+<meta property="og:description" content="Сбалансированные сборки для старта и уверенной коммерческой работы в 3D-визуализации.">
+<meta property="og:url" content="https://kursy-3dmax.uz/pk-dlya-3d-rendera-sborka-2026/">
+<meta property="og:site_name" content="3D &amp; Визуализация">
+<meta property="og:locale" content="ru_RU">
 <style>
-      :root{--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--border:#334155;}
-      *{box-sizing:border-box}
-      body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 'Segoe UI',system-ui,sans-serif;}
-      a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-      header{background:#0b1120;border-bottom:1px solid var(--border);padding:22px 20px}
-      .wrap{max-width:980px;margin:0 auto}
-      .brand{font-size:23px;font-weight:800;color:#fff}
-      .tag{font-size:13.5px;color:var(--muted);margin-top:4px}
-      nav{margin-top:12px;display:flex;gap:16px;font-size:13.5px}
-      main{padding:34px 20px}
-      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
-      .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px}
-      .cat{display:inline-block;background:rgba(56,189,248,.14);color:var(--accent);padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600}
-      h1{font-size:30px;line-height:1.25;margin:0 0 14px}
-      h2{font-size:18.5px;line-height:1.35;margin:10px 0}
-      .desc{font-size:14px;color:var(--muted);margin:0 0 12px}
-      .date{font-size:12px;color:#64748b}
-      article{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:34px;max-width:780px;margin:0 auto}
-      article p{margin:0 0 18px;font-size:16.5px;color:#e2e8f0}
-      footer{border-top:1px solid var(--border);padding:22px 20px;font-size:13px;color:var(--muted);margin-top:40px}
-    </style>
+  :root{--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--border:#334155;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 'Segoe UI',system-ui,sans-serif;}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  header{background:#0b1120;border-bottom:1px solid var(--border);padding:22px 20px}
+  .wrap{max-width:980px;margin:0 auto}
+  .brand{font-size:23px;font-weight:800;color:#fff}
+  .tag{font-size:13.5px;color:var(--muted);margin-top:4px}
+  nav{margin-top:12px;display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px}
+  main{padding:34px 20px}
+  article{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:34px;max-width:780px;margin:0 auto}
+  h1{font-size:28px;line-height:1.28;margin:0 0 12px;color:#fff}
+  h2{font-size:20px;line-height:1.35;margin:26px 0 10px;color:#e0f2fe}
+  article p{margin:0 0 16px;font-size:16.2px;color:#e2e8f0}
+  article ul{margin:0 0 16px;padding-left:22px;color:#e2e8f0}
+  article li{margin-bottom:8px}
+  .cat{display:inline-block;background:rgba(56,189,248,.14);color:var(--accent);padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600}
+  .tbl-wrap{overflow-x:auto;margin:18px 0}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;background:#162032}
+  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#0b1120;color:#bae6fd}
+  .author{margin-top:26px;padding:14px 16px;background:#162032;border:1px solid var(--border);border-radius:10px;font-size:14px;color:var(--muted)}
+  .author strong{color:#fff}
+  footer{border-top:1px solid var(--border);padding:22px 20px;font-size:13px;color:var(--muted);margin-top:40px;background:#0b1120}
+  .ft-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+  .ft-links{display:flex;flex-wrap:wrap;gap:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Какой компьютер нужен для 3D-моделирования и рендера: разумная сборка без переплаты",
+  "description": "Разбираем баланс процессора, оперативной памяти и видеокарты для комфортной работы в 3ds Max и Corona.",
+  "datePublished": "2026-02-18",
+  "dateModified": "2026-02-18",
+  "author": {"@type": "Person", "name": "Артур Шарипов"},
+  "publisher": {"@type": "Organization", "name": "3D & Визуализация", "url": "https://kursy-3dmax.uz/"},
+  "mainEntityOfPage": "https://kursy-3dmax.uz/pk-dlya-3d-rendera-sborka-2026/"
+}
+</script>
 </head>
 <body>
 <header>
   <div class="wrap">
     <div class="brand"><a href="/" style="color:inherit">3D &amp; Визуализация</a></div>
     <div class="tag">Заметки об архитектурной графике, моделировании и IT-профессиях</div>
-    <nav><a href="/">Все статьи</a><a href="/about/">О проекте</a></nav>
+    <nav aria-label="Основное меню">
+      <a href="/">Все статьи</a>
+      <a href="/about/">О проекте</a>
+      <a href="/contacts/">Контакты</a>
+      <a href="/privacy/">Политика конфиденциальности</a>
+      <a href="/terms/">Условия использования</a>
+    </nav>
   </div>
 </header>
 <main><div class="wrap"><article>
-          <div class="cat">Железо · 2026-11-16</div>
-          <h1 style="margin-top:8px">Какой компьютер нужен для 3D-моделирования и рендера: разумная сборка без переплаты</h1>
-          <p>Новички часто совершают одну и ту же ошибку при покупке ПК для 3D: тратят половину бюджета на топовую игровую видеокарту, оставляя всего 16 ГБ оперативной памяти и слабый процессор.</p><p>Если вы работаете в Corona Renderer (который считает картинку на процессоре), главным элементом системы является многоядерный CPU и минимум 32 ГБ, а лучше 64 ГБ оперативной памяти. Сложные интерьерные сцены с 4K-текстурами легко съедают 25–40 ГБ ОЗУ.</p><p>Быстрый NVMe SSD на 1 ТБ критичен для быстрой загрузки библиотек моделей и автосохранений, а для видеокарты достаточно среднего уровня с 8–12 ГБ видеопамяти, если вы не рендерите постоянно на GPU.</p>
-          <p style="margin-top:26px"><a href="/">← Вернуться ко всем статьям</a></p>
-        </article></div></main>
-<footer><div class="wrap">© 2026 3D &amp; Визуализация · Независимый информационный блог · Связь: hello@kursy-3dmax.uz</div></footer>
+  <div class="cat">Железо · 2026-02-18 · Автор: Артур Шарипов</div>
+  <h1 style="margin-top:10px">Какой компьютер нужен для 3D-моделирования и рендера: разумная сборка без переплаты</h1>
+  <p>Начинающие визуализаторы регулярно совершают одну и ту же ошибку при покупке рабочего компьютера: идут в магазин с игровым подходом и отдают половину бюджета за топовую видеокарту, оставляя всего 16 ГБ оперативной памяти и бюджетный 6-ядерный процессор. В результате вьюпорт открывается, но при первом же запуске реального интерьера 3ds Max вылетает с ошибкой нехватки памяти.</p>
+
+  <h2>Главный принцип: железо подбирается под рендер-движок</h2>
+  <p>Если ваш основной инструмент — <a href="https://www.chaos.com/corona" target="_blank" rel="noopener">Chaos Corona</a>, который выполняет просчёт освещения исключительно силами центрального процессора (CPU), вся производительность при рендере зависит от количества потоков процессора и пропускной способности памяти. Видеокарта в Corona отвечает только за плавность вращения сцены во вьюпорте и шумоподавление (Intel/NVIDIA denoiser). А вот при работе в Blender Cycles, Unreal Engine или Redshift нагрузка, наоборот, ложится на видеокарту с большим объёмом VRAM.</p>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Компонент</th><th>Базовый уровень (учёба / старт)</th><th>Оптимальный рабочий ПК (коммерция)</th></tr></thead>
+    <tbody>
+      <tr><td>Процессор (CPU)</td><td>8–12 ядер (Ryzen 7 / Core i5-14600K)</td><td>16+ ядер (Ryzen 9 7950X / 9950X или Core i9)</td></tr>
+      <tr><td>Оперативная память (ОЗУ)</td><td>32 ГБ DDR4/DDR5 (2 планки по 16 ГБ)</td><td>64 ГБ (2×32 ГБ) — с запасом под 4K-текстуры и LightMix</td></tr>
+      <tr><td>Видеокарта (GPU)</td><td>RTX 3060 / 4060 (8–12 ГБ VRAM)</td><td>RTX 4070 Super / 5070 (12+ ГБ) для тяжёлого вьюпорта</td></tr>
+      <tr><td>Накопитель (SSD)</td><td>1 ТБ NVMe PCIe 4.0</td><td>1 ТБ под ОС и софт + 2 ТБ NVMe под сцены и текстуры</td></tr>
+      <tr><td>Охлаждение и БП</td><td>Качественная башня + 650 Вт Gold</td><td>Башня уровня Noctua / СЖО 360 мм + 850 Вт Gold</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Почему нельзя экономить на ОЗУ и охлаждении</h2>
+  <ul>
+    <li><strong>Оперативная память — первое узкое горлышко:</strong> современный интерьер с несколькими комнатами, тканевыми шторами, растительностью и включённым LightMix легко занимает 28–45 ГБ ОЗУ во время рендера. Если памяти не хватает, система начинает сбрасывать данные на SSD в файл подкачки, и скорость падает в 10 раз.</li>
+    <li><strong>Троттлинг при долгом рендере:</strong> в играх нагрузка на CPU составляет 30–50%, а в Corona процессор работает на 100% всех ядер часами. Слабый кулер и тесный корпус без продува приводят к сбросу частот и потере 20–25% оплаченной мощности.</li>
+    <li><strong>Ноутбук или стационарный ПК:</strong> ноутбук оправдан только при постоянных переездах. За тот же бюджет настольный системный блок рендерит на 35–50% быстрее и служит дольше без перегрева.</li>
+  </ul>
+  <p>Даже на мощной машине небрежно собранная сцена может зависать, поэтому обязательно сочетайте подбор железа с правилами из статьи <a href="/optimizaciya-tyazhelyh-scen-3ds-max/">оптимизации тяжёлых сцен в 3ds Max</a> и гайдом <a href="/3ds-max-ili-blender-dlya-arkhitektury/">выбора между 3ds Max и Blender</a>.</p>
+
+  <h2>Монитор и периферия, о которых часто забывают</h2>
+  <p>Мощный системный блок не спасёт, если вы оцениваете свет и оттенок бежевого дивана на дешёвой матрице с искажённой цветопередачей. Выбирайте IPS-монитор с диагональю от 27 дюймов, разрешением 2560×1440 (QHD) и честным охватом sRGB около 99–100% — на нём удобно держать рядом окно вьюпорта, панель материалов и VFB-буфер без постоянного переключения окон. Дополнительно позаботьтесь об эргономичной мышке с программируемыми боковыми кнопками под горячие клавиши и источнике бесперебойного питания (ИБП), чтобы скачок напряжения не повредил файл сцены во время ночного рендера.</p>
+
+  <div class="author"><strong>Автор: Артур Шарипов</strong>, технический специалист по сборке рабочих станций и оптимизации 3D-пайплайна.</div>
+  <p style="margin-top:24px"><a href="/">← Вернуться ко всем статьям</a></p>
+</article></div></main>
+<footer><div class="wrap ft-flex">
+  <span>© 2025–2026 3D &amp; Визуализация · Связь: studio@kursy-3dmax.uz</span>
+  <div class="ft-links">
+    <a href="/about/">О проекте</a>
+    <a href="/contacts/">Контакты</a>
+    <a href="/privacy/">Политика конфиденциальности</a>
+    <a href="/terms/">Условия использования</a>
+  </div>
+</div></footer>
 </body>
 </html>
